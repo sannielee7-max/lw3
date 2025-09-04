@@ -78,6 +78,7 @@
     const main = document.getElementById('main');
 
     let selected = "read";
+    // 读取 localStorage 的历史数据
     let readArr = JSON.parse(localStorage.getItem('readArr') || '[]');
     let wordArr = JSON.parse(localStorage.getItem('wordArr') || '[]');
 
@@ -100,7 +101,7 @@
         addBtn.onclick = () => {
           if(dateInput.value && textInput.value) {
             readArr.push({date: dateInput.value, content: textInput.value});
-            localStorage.setItem('readArr', JSON.stringify(readArr));
+            localStorage.setItem('readArr', JSON.stringify(readArr)); // 保存到 localStorage
             render();
           }
         }
@@ -123,7 +124,7 @@
         addBtn.onclick = () => {
           if(dateInput.value && textInput.value) {
             wordArr.push({date: dateInput.value, content: textInput.value});
-            localStorage.setItem('wordArr', JSON.stringify(wordArr));
+            localStorage.setItem('wordArr', JSON.stringify(wordArr)); // 保存到 localStorage
             render();
           }
         }
