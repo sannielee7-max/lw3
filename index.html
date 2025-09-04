@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>学习记录小工具</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff;
+      font-family: sans-serif;
+    }
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+    .sidebar {
+      width: 180px;
+      border-right: 1px solid #ccc;
+      padding: 20px;
+      box-sizing: border-box;
+      background: #fff;
+    }
+    .sidebar button {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 16px;
+      background: #fff;
+      border: 1px solid #eee;
+      cursor: pointer;
+    }
+    .sidebar button.active {
+      background: #eee;
+      font-weight: bold;
+    }
+    .main {
+      flex: 1;
+      padding: 30px;
+      background: #fff;
+    }
+    textarea, input[type="date"] {
+      width: 100%;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button.add {
+      padding: 8px 20px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <button id="btnRead" class="active">阅读</button>
+      <button id="btnWords">生词本</button>
+    </div>
+    <div class="main" id="main">
+      <!-- 右侧内容动态生成 -->
+    </div>
+  </div>
+  <script>
+    const btnRead = document.getElementById('btnRead');
+    const btnWords = document.getElementById('btnWords');
+    const main = document.getElementById('main');
+
+    let selected = "read";
+    let readArr = [];
+    let wordArr = [];
+
+    function render() {
+      main.innerHTML = '';
+      let title = document.createElement('h2');
+      let dateInput = document.createElement('input');
+      dateInput.type = 'date';
+      dateInput.value = '';
+      let textInput = document.createElement('textarea');
+      let addBtn = document.createElement('button');
+      addBtn.className = 'add';
+      let historyDiv = document.createElement('div');
+      historyDiv.style.marginTop = '20px';
+
+      if(selected === "read") {
+        title.textContent = '阅读记录';
+        textInput.placeholder = '输入当天阅读文章内容或标题';
+        addBtn.textContent = '添加';
+        addBtn.onclick = () => {
+          if(dateInput.value && textInput.value) {
+            readArr.push({date: dateInput.value, content: textInput.value});
+            render();
+          }
+        }
+        historyDiv.innerHTML = '<h3>历史记录</h3>';
+        if(readArr.length === 0) {
+          historyDiv.innerHTML += '<div>暂无记录</div>';
+        } else {
+          let ul = document.createElement('ul');
+          readArr.forEach(item => {
+            let li = document.createElement('li');
+            li.innerHTML = `<strong>${item.date}</strong>：<pre>${item.content}</pre>`;
+            ul.appendChild(li);
+          });
+          historyDiv.appendChild(ul);
+        }
+      } else {
+        title.textContent = '生词本';
+        textInput.placeholder = '输入单词/短语/句型，每行一个';
+        addBtn.textContent = '添加';
+        addBtn.onclick = () => {
+          if(dateInput.value && textInput.value) {
+            wordArr.push({date: dateInput.value, content: textInput.value});
+            render();
+          }
+        }
+        historyDiv.innerHTML = '<h3>历史记录</h3>';
+        if(wordArr.length === 0) {
+          historyDiv.innerHTML += '<div>暂无记录</div>';
+        } else {
+          let ul = document.createElement('ul');
+          wordArr.forEach(item => {
+            let li = document.createElement('li');
+            li.innerHTML = `<strong>${item.date}</strong>：<pre>${item.content}</pre>`;
+            ul.appendChild(li);
+          });
+          historyDiv.appendChild(ul);
+        }
+      }
+
+      main.appendChild(title);
+      main.appendChild(dateInput);
+      main.appendChild(textInput);
+      main.appendChild(addBtn);
+      main.appendChild(historyDiv);
+    }
+
+    btnRead.onclick = function() {
+      selected = "read";
+      btnRead.classList.add('active');
+      btnWords.classList.remove('active');
+      render();
+    }
+    btnWords.onclick = function() {
+      selected = "words";
+      btnWords.classList.add('active');
+      btnRead.classList.remove('active');
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
